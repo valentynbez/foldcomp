@@ -1,7 +1,10 @@
 include .gitignore
 include CMakeLists.txt
-exclude build.sh
-recursive-include cmake src foldcomp test
-prune lib
+include build.sh
+recursive-include cmake *
+recursive-include src *
+recursive-include foldcomp *
+recursive-include test *
+recursive-include lib *
 prune util
 prune .github
