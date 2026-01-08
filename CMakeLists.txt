@@ -40,13 +40,12 @@ if(BUILD_PYTHON)
     find_package(PythonInterp)
     find_package(PythonLibs) # Trying to fix cibuildwheel ubuntu error
     find_package(PythonExtensions REQUIRED)
-    add_library(foldcomp_module MODULE
+    add_library(foldcomp MODULE
         ${foldcomp_header_files}
         ${foldcomp_source_files}
         foldcomp/foldcomp.cxx)
-    set_target_properties(foldcomp_module PROPERTIES OUTPUT_NAME foldcomp)
-    python_extension_module(foldcomp_module)
-    install(TARGETS foldcomp_module LIBRARY DESTINATION foldcomp)
+    python_extension_module(foldcomp)
+    install(TARGETS foldcomp LIBRARY DESTINATION foldcomp)
 endif()
 
 option(BUILD_FOLDCOMP_EXE "Build foldcomp executable" OFF)
@@ -113,12 +112,12 @@ if(TARGET foldcomp_exe)
     endif()
 endif()
 
-if(TARGET foldcomp_module)
-    target_compile_definitions(foldcomp_module PUBLIC _USE_MATH_DEFINES=1)
+if(TARGET foldcomp)
+    target_compile_definitions(foldcomp PUBLIC _USE_MATH_DEFINES=1)
     if(MSVC)
-        target_compile_options(foldcomp_module PRIVATE /W4)
+        target_compile_options(foldcomp PRIVATE /W4)
     else()
-        target_compile_options(foldcomp_module PRIVATE -Wall -Wextra -Wpedantic)
+        target_compile_options(foldcomp PRIVATE -Wall -Wextra -Wpedantic)
     endif()
 endif()
 
